@@ -2,9 +2,9 @@
 
 Single-page Next.js 16.0.7 website built with App Router for Free For Charity nonprofit organization.
 
-## Manage this site
+## How to edit this site
 
-The "Manage this site" link in the website footer points here. Anyone on the charity's team who
+The "How to edit this site" link in the website footer points here. Anyone on the charity's team who
 wants to change the website starts with this section.
 
 ### Site owners: the charity's staff and board
@@ -39,7 +39,8 @@ You work in this repository directly, with an AI coding assistant or by hand.
 
 ### Getting help
 
-The help section of [Edit your charity's website](https://ffcadmin.org/site-owner/) explains how to reach FFC,
+Would you rather ask FFC to make the change for you? The help section of
+[Edit your charity's website](https://ffcadmin.org/site-owner/) explains how to reach FFC,
 including by text message. Please don't post personal details in GitHub issues; this repository
 is public.
 
