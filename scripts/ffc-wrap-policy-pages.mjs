@@ -23,7 +23,7 @@
  *
  *   node scripts/ffc-wrap-policy-pages.mjs [outDir]       (default: out)
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -263,10 +263,47 @@ export function wrapNotFoundPage(outDir, basePath = '') {
   return true;
 }
 
+/**
+ * The copied WordPress pages carry root URLs (`/wp-content/...`, also as `\/wp-content\/` in
+ * script settings). On the default GitHub Pages URL the site sits under /<repo>, so put the
+ * base path in front of each one that names something in this export.
+ */
+export function prefixRootUrls(text, basePath, names) {
+  if (!basePath || !names.length) return text;
+  const alt = names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const re = new RegExp(`(^|[\\s"'(=,;])(\\\\?/)(?=(?:${alt})(?:[\\\\/"'?#)\\s&]|$))`, 'g');
+  return String(text).replace(re, (m, before, slash) => {
+    const prefix = slash === '/' ? basePath : basePath.replace(/\//g, '\\/');
+    return before + prefix + slash;
+  });
+}
+
+/** Apply prefixRootUrls to every page and stylesheet in outDir. Returns the files changed. */
+export function applyBasePath(outDir, basePath) {
+  if (!basePath) return [];
+  const names = readdirSync(outDir).filter((n) => n !== '_next');
+  const changed = [];
+  for (const rel of readdirSync(outDir, { recursive: true })) {
+    if (!/\.(html|css)$/i.test(rel) || /^_next[\\/]/.test(rel)) continue;
+    const p = join(outDir, rel);
+    const before = readFileSync(p, 'utf8');
+    const after = prefixRootUrls(before, basePath, names);
+    if (after === before) continue;
+    writeFileSync(p, after);
+    changed.push(rel);
+  }
+  return changed;
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const outDir = resolve(process.argv[2] || 'out');
   const done = wrapPolicyPages(outDir);
-  if (wrapNotFoundPage(outDir, process.env.NEXT_PUBLIC_BASE_PATH || '')) done.push('404');
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+  if (wrapNotFoundPage(outDir, basePath)) done.push('404');
+  const prefixed = applyBasePath(outDir, basePath);
+  if (basePath) {
+    console.log(`[ffc-wrap-policy-pages] ${prefixed.length} files prefixed with ${basePath}`);
+  }
   console.log(
     `[ffc-wrap-policy-pages] ${done.length ? done.join(', ') : 'no policy pages'} wrapped in the site's own design`,
   );
