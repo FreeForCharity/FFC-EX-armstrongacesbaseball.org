@@ -42,7 +42,7 @@ for (const path of PAGES) {
     await expect(page.locator('#ffc-standard-footer')).toHaveCount(1)
     await expect(page.locator('#ffc-standard-footer')).toContainText('Free For Charity')
     await expect(
-      page.locator('#ffc-standard-footer').getByRole('link', { name: 'How to edit this site' })
+      page.locator('#ffc-standard-footer').getByRole('link', { name: 'Manage this site' })
     ).toHaveAttribute('href', /#how-to-edit-this-site$/)
     expect((await page.locator('body').innerText()).trim().length).toBeGreaterThan(20)
     expect(legacy).toEqual([])
