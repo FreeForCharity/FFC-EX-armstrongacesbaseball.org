@@ -2,6 +2,9 @@ import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   output: 'export',
+  // Every page links the policies as /privacy-policy/ and /terms-of-service/.
+  // GitHub Pages only answers that form when the export is <route>/index.html.
+  trailingSlash: true,
   env: {
     // The footer's "Manage this site" link names this site's own repository.
     // GitHub Actions sets GITHUB_REPOSITORY on every build.
