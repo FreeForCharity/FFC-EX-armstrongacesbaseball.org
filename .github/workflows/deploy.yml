@@ -45,10 +45,8 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
-        with:
-          # Automatically inject basePath in your Next.js configuration file and disable
-          # server side image optimization (https://nextjs.org/docs/api-reference/next/image#unoptimized).
-          static_site_generator: next
+        # No static_site_generator: for a .ts config it writes its own next.config.js, which
+        # overrides next.config.ts (trailingSlash, env). next.config.ts already sets the rest.
 
       - name: Restore Next.js cache
         uses: actions/cache@v5
