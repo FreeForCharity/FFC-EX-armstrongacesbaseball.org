@@ -29,7 +29,7 @@ export default function TermsOfService() {
 
             <h2 className="text-2xl font-bold text-[var(--aa-navy)] mt-8">External Links</h2>
             <p>
-              We link to third-party sites (Givebutter, Team Shop, YouTube, Facebook). We are not
+              We link to third-party sites (Givebutter, Team Shop, Facebook). We are not
               responsible for the content or practices of those sites.
             </p>
 
