@@ -52,9 +52,6 @@ export default function PrivacyPolicy() {
                 .
               </li>
               <li>
-                <strong>YouTube</strong> &mdash; embedded videos via youtube-nocookie.com.
-              </li>
-              <li>
                 <strong>Facebook</strong> &mdash; outbound links to our Facebook page.
               </li>
             </ul>
